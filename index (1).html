@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seedanda Eco Village | Homestay in Sarangkot, Pokhara</title>
+<meta name="description" content="A peaceful, family-run eco-homestay perched at 1,592m in Sarangkot, Pokhara — organic food, mountain views, and traditional Nepali hospitality." />
+
+<!-- Fonts: Fraunces (display, warm & organic serif) + Inter (body) + IBM Plex Mono (data/utility) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ridge:   '#16321F',
+          forest:  '#274B33',
+          moss:    '#6E8F6B',
+          mist:    '#EFEBDD',
+          paper:   '#F8F6EE',
+          char:    '#2B2A24',
+          clay:    '#A8592F',
+          gold:    '#C79A3E',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<!-- Custom CSS (inlined) -->
+<style>
+/* ==========================================================================
+   Seedanda Eco Village — custom styles
+   (Tailwind utility classes stay inline in index.html; this file only holds
+   the custom rules that Tailwind's CDN build can't express.)
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2B2A24;
+  background-color: #F8F6EE;
+}
+
+.font-display { font-family: 'Fraunces', serif; }
+
+/* Ridge-line divider: Sarangkot is literally a viewpoint ridge — this motif recurs
+   between every section as the page's signature element, standing in for the
+   mountain skyline the whole village looks out onto. */
+.ridge-divider { display: block; width: 100%; height: 48px; }
+@media (min-width: 768px) { .ridge-divider { height: 72px; } }
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.card-lift { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(22,50,31,0.28); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #C79A3E;
+  outline-offset: 2px;
+}
+
+#mobile-menu { transition: max-height 0.35s ease, opacity 0.3s ease; }
+
+.sun-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(199,154,62,0.9) 0%, rgba(199,154,62,0.15) 60%, transparent 75%);
+}
+
+</style>
+</head>
+
+<body class="bg-paper text-char antialiased">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 bg-ridge/95 backdrop-blur text-mist">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <a href="#home" class="font-display text-xl md:text-2xl font-semibold tracking-tight text-mist">
+        Seedanda <span class="text-gold">Eco Village</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium">
+        <a href="#about" class="hover:text-gold transition-colors">About</a>
+        <a href="#rooms" class="hover:text-gold transition-colors">Rooms</a>
+        <a href="#activities" class="hover:text-gold transition-colors">Adventure</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+        <a href="#booking" class="hover:text-gold transition-colors">Contact</a>
+        <a href="#booking" class="bg-gold text-ridge px-5 py-2.5 rounded-full font-semibold hover:bg-mist transition-colors">
+          Book Your Stay
+        </a>
+      </nav>
+
+      <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" class="md:hidden relative w-8 h-8 flex flex-col justify-center items-center gap-1.5">
+        <span class="menu-line block w-7 h-0.5 bg-mist transition-all duration-300"></span>
+        <span class="menu-line block w-7 h-0.5 bg-mist transition-all duration-300"></span>
+        <span class="menu-line block w-7 h-0.5 bg-mist transition-all duration-300"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 opacity-0">
+    <nav class="flex flex-col gap-1 px-5 pb-6 pt-2 text-mist">
+      <a href="#about" class="mobile-link py-3 border-b border-mist/10">About</a>
+      <a href="#rooms" class="mobile-link py-3 border-b border-mist/10">Rooms</a>
+      <a href="#activities" class="mobile-link py-3 border-b border-mist/10">Adventure</a>
+      <a href="#gallery" class="mobile-link py-3 border-b border-mist/10">Gallery</a>
+      <a href="#booking" class="mobile-link py-3 border-b border-mist/10">Contact</a>
+      <a href="#booking" class="mobile-link mt-4 bg-gold text-ridge text-center px-5 py-3 rounded-full font-semibold">Book Your Stay</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-[100svh] flex items-end md:items-center">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80"
+         alt="Annapurna mountain range at sunrise, seen from Sarangkot"
+         class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ridge via-ridge/50 to-ridge/20"></div>
+    <div class="absolute inset-0 sun-glow opacity-40"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pb-20 pt-40 md:pt-24 w-full">
+    <p class="eyebrow text-gold mb-5">1,592m &middot; Sarangkot Ridge &middot; Pokhara, Nepal</p>
+    <h1 class="font-display text-mist text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] max-w-4xl">
+      Experience Nature at Seedanda Eco Village
+    </h1>
+    <p class="mt-6 text-mist/85 text-lg md:text-xl max-w-xl font-light">
+      A peaceful, traditional homestay in the hills of Sarangkot — where the Annapurna range greets you every morning.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center gap-4">
+      <a href="#booking" class="inline-block bg-gold text-ridge font-semibold px-8 py-4 rounded-full hover:bg-mist transition-colors">
+        Book Your Stay
+      </a>
+      <a href="#about" class="inline-block text-mist border border-mist/40 px-8 py-4 rounded-full hover:border-gold hover:text-gold transition-colors">
+        Discover the Village
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Ridge divider -->
+<svg class="ridge-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,80 L0,48 L120,20 L240,52 L360,10 L480,44 L620,4 L760,40 L880,16 L1020,50 L1160,8 L1300,42 L1440,22 L1440,80 Z" fill="#F8F6EE"/>
+</svg>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="bg-paper -mt-1">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28">
+    <div class="grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal">
+        <p class="eyebrow text-clay mb-4">Our Story</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight text-ridge">
+          A family home,<br class="hidden md:block"> not a hotel.
+        </h2>
+        <p class="mt-6 text-char/80 leading-relaxed text-lg">
+          Seedanda Eco Village sits at 1,592 metres on the Sarangkot ridge, looking straight out over the Pokhara Valley
+          and Phewa Lake to the Annapurna and Machhapuchhre peaks beyond. We're a small, family-run homestay — meaning the
+          rooms you sleep in and the meals you eat come from the same hands, grown in the same soil.
+        </p>
+        <p class="mt-4 text-char/80 leading-relaxed text-lg">
+          Vegetables come from our own terraces and neighbouring farms. Rice, lentils, and greens are cooked the way our
+          grandparents cooked them. Nothing is trucked in from the city that doesn't need to be — that's what we mean by
+          "eco": not a marketing word, just how this hillside has always fed its guests.
+        </p>
+
+        <div class="mt-10 grid grid-cols-3 gap-6">
+          <div>
+            <p class="font-display text-3xl md:text-4xl font-semibold text-clay">1,592m</p>
+            <p class="text-sm text-char/60 mt-1">Above sea level</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl md:text-4xl font-semibold text-clay">100%</p>
+            <p class="text-sm text-char/60 mt-1">Organic, local food</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl md:text-4xl font-semibold text-clay">360&deg;</p>
+            <p class="text-sm text-char/60 mt-1">Valley &amp; peak views</p>
+          </div>
+        </div>
+
+        <!-- Getting here -->
+        <div class="mt-10 grid sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-4 bg-ridge/5 border border-ridge/10 rounded-xl p-5">
+            <svg class="w-6 h-6 text-clay shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+            <div>
+              <p class="font-semibold text-ridge">Sarangkot Viewpoint</p>
+              <p class="text-sm text-char/65 mt-0.5">1.5 km &middot; ~20 min walk / 5 min drive</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 bg-ridge/5 border border-ridge/10 rounded-xl p-5">
+            <svg class="w-6 h-6 text-clay shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.011.99.99 0 0 0-.795-.401H15M2.25 14.25L3.5 6.75A2 2 0 0 1 5.47 5h6.03a2 2 0 0 1 1.97 1.65l1.03 5.6m-9.75 2 12.75-2" />
+            </svg>
+            <div>
+              <p class="font-semibold text-ridge">Pokhara Lakeside</p>
+              <p class="text-sm text-char/65 mt-0.5">8 km &middot; ~30 min drive</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+             alt="Traditional organic Nepali meal served at the homestay"
+             class="rounded-2xl w-full h-64 md:h-80 object-cover mt-8" />
+        <img src="https://images.unsplash.com/photo-1585938389612-a552a28d6914?auto=format&fit=crop&w=800&q=80"
+             alt="View of the Pokhara Valley and Annapurna range from Sarangkot"
+             class="rounded-2xl w-full h-64 md:h-80 object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,0 L0,32 L120,60 L240,28 L360,70 L480,36 L620,76 L760,40 L880,64 L1020,30 L1160,72 L1300,38 L1440,58 L1440,0 Z" fill="#16321F"/>
+</svg>
+
+<!-- ============ ROOMS ============ -->
+<section id="rooms" class="bg-ridge text-mist">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-28 -mt-1">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-gold mb-4">Accommodation</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight">Simple rooms, honest prices</h2>
+      <p class="mt-5 text-mist/75 text-lg">
+        Three room types, all with organic breakfast included. Prices are per night, per room.
+      </p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-8">
+
+      <!-- Room 1 -->
+      <div class="card-lift reveal bg-forest/50 border border-mist/10 rounded-2xl overflow-hidden flex flex-col">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+             alt="Standard Room at Seedanda Eco Village" class="w-full h-56 object-cover" />
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-semibold">Standard Room</h3>
+          <p class="font-mono text-gold text-lg mt-2">$10 / night <span class="text-mist/50 text-sm">&middot; NPR 1,300</span></p>
+          <ul class="mt-5 space-y-2 text-sm text-mist/80 flex-1">
+            <li>&#10003; Free organic breakfast</li>
+            <li>&#10003; Hot shower</li>
+            <li>&#10003; Garden-facing window</li>
+            <li>&#10003; Shared terrace access</li>
+          </ul>
+          <a href="#booking" class="mt-7 inline-block text-center bg-gold text-ridge font-semibold py-3 rounded-full hover:bg-mist transition-colors">
+            Check Availability
+          </a>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="card-lift reveal bg-forest/50 border border-gold/30 rounded-2xl overflow-hidden flex flex-col relative">
+        <span class="absolute top-4 right-4 bg-gold text-ridge text-xs font-mono font-semibold px-3 py-1 rounded-full z-10">Most booked</span>
+        <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=800&q=80"
+             alt="Mountain View Room at Seedanda Eco Village" class="w-full h-56 object-cover" />
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-semibold">Mountain View Room</h3>
+          <p class="font-mono text-gold text-lg mt-2">$13 / night <span class="text-mist/50 text-sm">&middot; NPR 1,700</span></p>
+          <ul class="mt-5 space-y-2 text-sm text-mist/80 flex-1">
+            <li>&#10003; Free organic breakfast</li>
+            <li>&#10003; Hot shower</li>
+            <li>&#10003; Panoramic Annapurna views</li>
+            <li>&#10003; Private balcony</li>
+          </ul>
+          <a href="#booking" class="mt-7 inline-block text-center bg-gold text-ridge font-semibold py-3 rounded-full hover:bg-mist transition-colors">
+            Check Availability
+          </a>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="card-lift reveal bg-forest/50 border border-mist/10 rounded-2xl overflow-hidden flex flex-col">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80"
+             alt="Family Suite at Seedanda Eco Village" class="w-full h-56 object-cover" />
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-semibold">Family Suite</h3>
+          <p class="font-mono text-gold text-lg mt-2">$15 / night <span class="text-mist/50 text-sm">&middot; NPR 2,000</span></p>
+          <ul class="mt-5 space-y-2 text-sm text-mist/80 flex-1">
+            <li>&#10003; Free organic breakfast</li>
+            <li>&#10003; Hot shower</li>
+            <li>&#10003; Two rooms, sleeps up to 4</li>
+            <li>&#10003; Panoramic views + sitting area</li>
+          </ul>
+          <a href="#booking" class="mt-7 inline-block text-center bg-gold text-ridge font-semibold py-3 rounded-full hover:bg-mist transition-colors">
+            Check Availability
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="ridge-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,80 L0,50 L120,22 L240,54 L360,14 L480,46 L620,6 L760,42 L880,18 L1020,52 L1160,10 L1300,44 L1440,24 L1440,80 Z" fill="#F8F6EE"/>
+</svg>
+
+<!-- ============ ACTIVITIES ============ -->
+<section id="activities" class="bg-paper -mt-1">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-clay mb-4">Around Sarangkot</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight text-ridge">Adventure on the ridge</h2>
+      <p class="mt-5 text-char/75 text-lg">
+        Sarangkot is Pokhara's launchpad for the sky and the trail. Here's what's within reach of the homestay.
+      </p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-8">
+
+      <!-- Activity 1 -->
+      <div class="card-lift reveal bg-white rounded-2xl overflow-hidden border border-ridge/10">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80"
+             alt="Hikers on the sunrise trail above Pokhara" class="w-full h-52 object-cover" />
+        <div class="p-7">
+          <h3 class="font-display text-xl font-semibold text-ridge">Sunrise Hiking Trail</h3>
+          <p class="mt-3 text-char/75 text-sm leading-relaxed">
+            An 11km trail up from Lakeside, 3–5 hours depending on pace, ending at Sarangkot's viewpoint with
+            uninterrupted panoramic views of the Annapurna and Machhapuchhre peaks at first light.
+          </p>
+          <div class="mt-5 flex items-center justify-between font-mono text-sm text-clay">
+            <span>11km &middot; 3–5 hrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 2 -->
+      <div class="card-lift reveal bg-white rounded-2xl overflow-hidden border border-ridge/10">
+        <img src="https://images.unsplash.com/photo-1521673461164-de300ebcfb17?auto=format&fit=crop&w=800&q=80"
+             alt="Tandem paragliding over Phewa Lake, Pokhara" class="w-full h-52 object-cover" />
+        <div class="p-7">
+          <h3 class="font-display text-xl font-semibold text-ridge">Tandem Paragliding</h3>
+          <p class="mt-3 text-char/75 text-sm leading-relaxed">
+            Launch straight from the Sarangkot ridge for a 20–30 minute tandem flight riding thermals above
+            Phewa Lake, with a licensed pilot and full gear included.
+          </p>
+          <div class="mt-5 flex items-center justify-between font-mono text-sm text-clay">
+            <span>$80–$100 &middot; NPR 8,500–13,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 3 -->
+      <div class="card-lift reveal bg-white rounded-2xl overflow-hidden border border-ridge/10">
+        <img src="https://images.unsplash.com/photo-1530866495561-505c875a132a?auto=format&fit=crop&w=800&q=80"
+             alt="Zip line cable running down a steep hillside" class="w-full h-52 object-cover" />
+        <div class="p-7">
+          <h3 class="font-display text-xl font-semibold text-ridge">Zip Flyer Nepal</h3>
+          <p class="mt-3 text-char/75 text-sm leading-relaxed">
+            One of the world's steepest and fastest zip lines, dropping from near Sarangkot down toward the
+            valley floor — a short, sharp adrenaline run with the whole valley underneath you.
+          </p>
+          <div class="mt-5 flex items-center justify-between font-mono text-sm text-clay">
+            <span>$35–$50 &middot; NPR 4,500–6,500</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="ridge-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,0 L0,32 L120,60 L240,28 L360,70 L480,36 L620,76 L760,40 L880,64 L1020,30 L1160,72 L1300,38 L1440,58 L1440,0 Z" fill="#F8F6EE"/>
+</svg>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="bg-paper -mt-1">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-clay mb-4">A Look Around</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight text-ridge">Life on the ridge</h2>
+      <p class="mt-5 text-char/75 text-lg">A few honest glimpses of the homestay, the farm, and the view we get to wake up to.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+      <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=700&q=80"
+           alt="Sunrise over the Annapurna range from Sarangkot" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+      <img src="https://images.unsplash.com/photo-1571939228382-b2f2b585ce15?auto=format&fit=crop&w=700&q=80"
+           alt="Terraced vegetable farm at Seedanda Eco Village" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80"
+           alt="Cosy guest room interior at the homestay" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+      <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=700&q=80"
+           alt="Homemade organic Nepali dal bhat meal" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=80"
+           alt="Phewa Lake seen from the Sarangkot hillside" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+      <img src="https://images.unsplash.com/photo-1626621341169-a12ffe6d33c4?auto=format&fit=crop&w=700&q=80"
+           alt="Prayer flags on the trail near Sarangkot" class="reveal rounded-2xl w-full h-48 md:h-64 object-cover card-lift" />
+    </div>
+  </div>
+</section>
+
+<svg class="ridge-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,0 L0,32 L120,60 L240,28 L360,70 L480,36 L620,76 L760,40 L880,64 L1020,30 L1160,72 L1300,38 L1440,58 L1440,0 Z" fill="#16321F"/>
+</svg>
+
+<!-- ============ BOOKING / CONTACT ============ -->
+<section id="booking" class="bg-ridge text-mist">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-28 -mt-1">
+    <div class="grid md:grid-cols-5 gap-12">
+
+      <div class="md:col-span-3 reveal">
+        <p class="eyebrow text-gold mb-4">Reserve Your Room</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight mb-8">Plan your stay</h2>
+
+        <!-- This form is handled entirely by the inline JavaScript below — no server -->
+        <!-- or PHP involved. On submit it opens the guest's own email app with a     -->
+        <!-- message pre-filled and addressed to the owner; the guest just hits send. -->
+        <form id="booking-form" class="space-y-5" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="full-name" class="block text-sm mb-2 text-mist/80">Full name</label>
+              <input id="full-name" name="full-name" type="text" required placeholder="Anna Sharma"
+                class="w-full bg-forest/40 border border-mist/20 rounded-lg px-4 py-3 text-mist placeholder-mist/40 focus:border-gold outline-none" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm mb-2 text-mist/80">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com"
+                class="w-full bg-forest/40 border border-mist/20 rounded-lg px-4 py-3 text-mist placeholder-mist/40 focus:border-gold outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="checkin" class="block text-sm mb-2 text-mist/80">Check-in date</label>
+              <input id="checkin" name="checkin" type="date" required
+                class="w-full bg-forest/40 border border-mist/20 rounded-lg px-4 py-3 text-mist focus:border-gold outline-none" />
+            </div>
+            <div>
+              <label for="checkout" class="block text-sm mb-2 text-mist/80">Check-out date</label>
+              <input id="checkout" name="checkout" type="date" required
+                class="w-full bg-forest/40 border border-mist/20 rounded-lg px-4 py-3 text-mist focus:border-gold outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm mb-2 text-mist/80">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Room preference, number of guests, arrival time..."
+              class="w-full bg-forest/40 border border-mist/20 rounded-lg px-4 py-3 text-mist placeholder-mist/40 focus:border-gold outline-none"></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn"
+            class="w-full sm:w-auto bg-gold text-ridge font-semibold px-8 py-4 rounded-full hover:bg-mist transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+            Send Booking Request
+          </button>
+
+          <p id="form-status" class="text-sm text-gold hidden" role="status"></p>
+        </form>
+      </div>
+
+      <div class="md:col-span-2 reveal">
+        <div class="bg-forest/40 border border-mist/10 rounded-2xl p-8 h-full flex flex-col justify-between">
+          <div>
+            <p class="eyebrow text-gold mb-4">Reach Us Directly</p>
+            <h3 class="font-display text-2xl font-semibold mb-6">Prefer to call?</h3>
+
+            <div class="space-y-6 text-mist/85">
+              <div>
+                <p class="text-xs uppercase tracking-wide text-mist/50 mb-1">Phone</p>
+                <a href="tel:+9779817699503" class="font-mono text-xl text-mist hover:text-gold transition-colors">+977 981-7699503</a>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-mist/50 mb-1">Address</p>
+                <p class="leading-relaxed">Armajadi, 18 Sarangkot St,<br>Pokhara 33700, Nepal</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-mist/50 mb-1">Altitude</p>
+                <p class="font-mono">1,592m &middot; Sarangkot Ridge</p>
+              </div>
+            </div>
+
+            <!-- Social media -->
+            <div class="mt-8">
+              <p class="text-xs uppercase tracking-wide text-mist/50 mb-3">Follow along</p>
+              <div class="flex items-center gap-3">
+                <a href="https://facebook.com/seedandaecovillage" target="_blank" rel="noopener" aria-label="Seedanda Eco Village on Facebook"
+                   class="w-10 h-10 flex items-center justify-center rounded-full bg-mist/10 hover:bg-gold hover:text-ridge transition-colors">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+                </a>
+                <a href="https://instagram.com/seedandaecovillage" target="_blank" rel="noopener" aria-label="Seedanda Eco Village on Instagram"
+                   class="w-10 h-10 flex items-center justify-center rounded-full bg-mist/10 hover:bg-gold hover:text-ridge transition-colors">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.13s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76c-.55.55-1.1.9-1.76 1.15-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.13-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.44 2.54c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.25A3.25 3.25 0 1 1 12 8.75a3.25 3.25 0 0 1 0 6.5ZM17.25 6.1a1.17 1.17 0 1 0 0 2.34 1.17 1.17 0 0 0 0-2.34Z"/></svg>
+                </a>
+                <a href="https://wa.me/9779817699503" target="_blank" rel="noopener" aria-label="Message Seedanda Eco Village on WhatsApp"
+                   class="w-10 h-10 flex items-center justify-center rounded-full bg-mist/10 hover:bg-gold hover:text-ridge transition-colors">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.4 1.26 4.83L2 22l5.36-1.3a9.9 9.9 0 0 0 4.68 1.18h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.77.78-3.1-.2-.32a8.16 8.16 0 0 1-1.26-4.35c0-4.53 3.68-8.21 8.34-8.21 4.65 0 8.33 3.68 8.33 8.21 0 4.53-3.68 8.32-8.33 8.32Zm4.56-6.2c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.23-1.45-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.9 2.42 1.02 2.59c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-10 text-sm text-mist/60 leading-relaxed border-t border-mist/10 pt-6">
+            We reply fastest by phone or WhatsApp — mobile signal on the ridge is good, and it's usually a family
+            member who picks up.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-paper text-char">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+    <div class="grid md:grid-cols-3 gap-10 items-start">
+      <div>
+        <p class="font-display text-xl font-semibold text-ridge">Seedanda <span class="text-clay">Eco Village</span></p>
+        <p class="mt-3 text-sm text-char/60 max-w-xs leading-relaxed">
+          A family-run homestay on the Sarangkot ridge, Pokhara — 1,592m above sea level, looking out over the
+          Annapurna range.
+        </p>
+        <div class="flex items-center gap-3 mt-5">
+          <a href="https://facebook.com/seedandaecovillage" target="_blank" rel="noopener" aria-label="Facebook"
+             class="w-9 h-9 flex items-center justify-center rounded-full bg-ridge/10 text-ridge hover:bg-clay hover:text-mist transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+          </a>
+          <a href="https://instagram.com/seedandaecovillage" target="_blank" rel="noopener" aria-label="Instagram"
+             class="w-9 h-9 flex items-center justify-center rounded-full bg-ridge/10 text-ridge hover:bg-clay hover:text-mist transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.13s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76c-.55.55-1.1.9-1.76 1.15-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.13-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.44 2.54c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.25A3.25 3.25 0 1 1 12 8.75a3.25 3.25 0 0 1 0 6.5ZM17.25 6.1a1.17 1.17 0 1 0 0 2.34 1.17 1.17 0 0 0 0-2.34Z"/></svg>
+          </a>
+          <a href="https://wa.me/9779817699503" target="_blank" rel="noopener" aria-label="WhatsApp"
+             class="w-9 h-9 flex items-center justify-center rounded-full bg-ridge/10 text-ridge hover:bg-clay hover:text-mist transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.4 1.26 4.83L2 22l5.36-1.3a9.9 9.9 0 0 0 4.68 1.18h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.18.77.78-3.1-.2-.32a8.16 8.16 0 0 1-1.26-4.35c0-4.53 3.68-8.21 8.34-8.21 4.65 0 8.33 3.68 8.33 8.21 0 4.53-3.68 8.32-8.33 8.32Zm4.56-6.2c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.23-1.45-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.9 2.42 1.02 2.59c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="text-sm">
+        <p class="font-semibold text-ridge mb-3">Explore</p>
+        <ul class="space-y-2 text-char/70">
+          <li><a href="#about" class="hover:text-clay transition-colors">About</a></li>
+          <li><a href="#rooms" class="hover:text-clay transition-colors">Rooms</a></li>
+          <li><a href="#activities" class="hover:text-clay transition-colors">Adventure</a></li>
+          <li><a href="#booking" class="hover:text-clay transition-colors">Booking &amp; Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="text-sm">
+        <p class="font-semibold text-ridge mb-3">Travelling responsibly</p>
+        <p class="text-char/70 leading-relaxed">
+          Please carry out what you carry in, refill water bottles rather than buying new ones, and support the
+          small farms and shops along the ridge — it's how Sarangkot stays worth visiting.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-ridge/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-char/50">
+      <p>&copy; <span id="year"></span> Seedanda Eco Village. All rights reserved.</p>
+      <p>Armajadi, 18 Sarangkot St, Pokhara 33700, Nepal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Custom JavaScript (inlined) -->
+<script>
+/* ==========================================================================
+   Seedanda Eco Village — site behaviour
+   Pure HTML/CSS/JavaScript — no server, no PHP, no third-party service.
+   The booking form builds a pre-filled email and opens the guest's own
+   email app, addressed to the owner. The guest just needs to hit send.
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ---- Footer year ----
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // ---- Mobile hamburger menu ----
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuLines = document.querySelectorAll('.menu-line');
+  let menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      mobileMenu.style.opacity = '1';
+      menuLines[0].style.transform = 'translateY(8px) rotate(45deg)';
+      menuLines[1].style.opacity = '0';
+      menuLines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+    } else {
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      menuLines[0].style.transform = 'none';
+      menuLines[1].style.opacity = '1';
+      menuLines[2].style.transform = 'none';
+    }
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+  }
+
+  // ---- Scroll reveal animation ----
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // ---- Booking form: builds a mailto link addressed to the owner ----
+  // Change this to the real address the owner checks.
+  const OWNER_EMAIL = 'seedandaecovillage@gmail.com';
+
+  const form = document.getElementById('booking-form');
+  const status = document.getElementById('form-status');
+
+  if (!form) return;
+
+  function showStatus(message, isError) {
+    status.textContent = message;
+    status.classList.remove('hidden', 'text-gold', 'text-red-400');
+    status.classList.add(isError ? 'text-red-400' : 'text-gold');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('full-name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email) {
+      showStatus('Please fill in your name and email.', true);
+      return;
+    }
+
+    if (checkin && checkout && new Date(checkout) <= new Date(checkin)) {
+      showStatus('Check-out date must be after check-in date.', true);
+      return;
+    }
+
+    // Build the email that goes to the owner, with every detail the guest entered.
+    const subject = `Booking request from ${name} — Seedanda Eco Village`;
+    const body =
+      `New booking request from the website:\n\n` +
+      `Full name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Check-in: ${checkin || '-'}\n` +
+      `Check-out: ${checkout || '-'}\n` +
+      `Message: ${message || '-'}\n`;
+
+    const mailtoLink =
+      `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Opens the guest's own email app, addressed to the owner, with all details pre-filled.
+    window.location.href = mailtoLink;
+
+    showStatus(`Thank you, ${name} — your email app should now open with your details addressed to the owner. Just hit send, and we'll confirm by phone or email shortly.`, false);
+    form.reset();
+  });
+
+});
+
+</script>
+
+</body>
+</html>
